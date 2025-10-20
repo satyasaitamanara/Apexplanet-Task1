@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Development Internship - Task 1</title>
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --accent-color: #4cc9f0;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --success-color: #4bb543;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            box-shadow: var(--shadow);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            color: #555;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        .section {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--secondary-color);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+        
+        .tasks {
+            background-color: #eef2ff;
+        }
+        
+        .task-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .task-item {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .task-checkbox {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .task-checkbox.checked {
+            background-color: var(--success-color);
+            border-color: var(--success-color);
+            color: white;
+        }
+        
+        .task-content {
+            flex: 1;
+        }
+        
+        .task-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .demo-section {
+            text-align: center;
+        }
+        
+        .demo-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .demo-image {
+            max-width: 100%;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            box-shadow: var(--shadow);
+        }
+        
+        .counter {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .counter-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .counter-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .counter-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            min-width: 60px;
+            text-align: center;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .copyright {
+            margin-top: 2rem;
+            color: #aaa;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🌐</div>
+                    <div class="logo-text">ApexPlanet Internship</div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#tasks">Tasks</a></li>
+                        <li><a href="#demo">Demo</a></li>
+                        <li><a href="#resources">Resources</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Web Development Internship - Task 1</h1>
+            <p>Master the fundamentals of HTML, CSS, and JavaScript with this comprehensive first task. Build a professional webpage and learn essential web development skills.</p>
+            <a href="#tasks" class="btn">Get Started</a>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">What You'll Learn</h2>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">📄</div>
+                    <h3>HTML Structure</h3>
+                    <p>Learn to create semantic HTML documents with proper structure using headings, paragraphs, images, and links.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>CSS Styling</h3>
+                    <p>Master CSS to style your webpage with colors, fonts, spacing, and layout adjustments for a professional look.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>JavaScript Interactivity</h3>
+                    <p>Add interactive elements to your webpage using JavaScript, starting with a button that triggers an alert.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section tasks" id="tasks">
+        <div class="container">
+            <h2 class="section-title">Internship Tasks</h2>
+            <div class="task-list">
+                <div class="task-item">
+                    <div class="task-checkbox" onclick="toggleTask(this)">✓</div>
+                    <div class="task-content">
+                        <div class="task-title">Task-1: Basics of Web Development (Days 1-9)</div>
+                        <p>Learn and apply foundational HTML, CSS, and JavaScript concepts.</p>
+                    </div>
+                </div>
+                <div class="task-item">
+                    <div class="task-checkbox" onclick="toggleTask(this)">✓</div>
+                    <div class="task-content">
+                        <div class="task-title">Task-2: Intermediate HTML, CSS, and JavaScript (Days 10-18)</div>
+                        <p>Build on your foundational knowledge with more complex concepts and techniques.</p>
+                    </div>
+                </div>
+                <div class="task-item">
+                    <div class="task-checkbox" onclick="toggleTask(this)">✓</div>
+                    <div class="task-content">
+                        <div class="task-title">Task-3: Advanced Styling and JavaScript (Days 19-27)</div>
+                        <p>Master advanced CSS techniques and JavaScript functionality.</p>
+                    </div>
+                </div>
+                <div class="task-item">
+                    <div class="task-checkbox" onclick="toggleTask(this)">✓</div>
+                    <div class="task-content">
+                        <div class="task-title">Task-4: Full Project Implementation (Days 28-36)</div>
+                        <p>Apply all your skills to build a complete web application.</p>
+                    </div>
+                </div>
+                <div class="task-item">
+                    <div class="task-checkbox" onclick="toggleTask(this)">✓</div>
+                    <div class="task-content">
+                        <div class="task-title">Task-5: Final Project and Optimization (Days 37-45)</div>
+                        <p>Complete your final project and optimize it for performance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section demo-section" id="demo">
+        <div class="container">
+            <h2 class="section-title">Task 1 Demo</h2>
+            <div class="demo-container">
+                <h3>Interactive Elements Demonstration</h3>
+                <p>This section demonstrates the interactive elements you'll create in Task 1.</p>
+                
+                <div class="counter">
+                    <button class="counter-btn" onclick="decrementCounter()">-</button>
+                    <div class="counter-value" id="counterValue">0</div>
+                    <button class="counter-btn" onclick="incrementCounter()">+</button>
+                </div>
+                
+                <button class="btn" onclick="showAlert()">Click for Alert</button>
+                
+                <p>Try the interactive elements above to see JavaScript in action!</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="resources">
+        <div class="container">
+            <h2>ApexPlanet Software Pvt Ltd</h2>
+            <p>Web Development Internship Program</p>
+            <div class="footer-links">
+                <a href="#">Home</a>
+                <a href="#">About</a>
+                <a href="#">Tasks</a>
+                <a href="#">Resources</a>
+                <a href="#">Contact</a>
+            </div>
+            <div class="copyright">
+                &copy; 2023 ApexPlanet Software Pvt Ltd. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript for interactive elements
+        
+        // Toggle task completion
+        function toggleTask(checkbox) {
+            checkbox.classList.toggle('checked');
+        }
+        
+        // Counter functionality
+        let counterValue = 0;
+        
+        function incrementCounter() {
+            counterValue++;
+            document.getElementById('counterValue').textContent = counterValue;
+        }
+        
+        function decrementCounter() {
+            counterValue--;
+            document.getElementById('counterValue').textContent = counterValue;
+        }
+        
+        // Alert button functionality
+        function showAlert() {
+            alert('Congratulations! You have successfully implemented JavaScript interactivity in your webpage. This is a key requirement for Task 1.');
+        }
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
